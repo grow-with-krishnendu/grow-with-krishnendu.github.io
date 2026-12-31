@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Midnight Fireworks for Diya</title>
+<meta name="claude:search" content="A ten-page New Year 2027 greeting with a live countdown to midnight, fireworks over a city skyline, and a new colour theme and gift on each page.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1533;--ac:#ffd34d;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:#fff8ee;font:15px/1.7 Poppins,sans-serif;overflow:hidden;text-align:center;transition:background .8s}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;height:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;justify-content:center;padding:0 22px;box-sizing:border-box;pointer-events:none}
+#clock{font:600 26px Poppins,sans-serif;letter-spacing:4px;border:1px solid var(--ac);border-radius:14px;padding:6px 16px;margin:0 auto 14px;font-variant-numeric:tabular-nums}
+#card{pointer-events:auto;background:#0007;border:1px solid var(--ac);border-radius:22px;padding:20px;box-shadow:0 0 34px -8px var(--ac)}
+#card.pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+#d{font-size:70px;line-height:1.3;animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px) rotate(5deg)}}
+h1{font:700 28px/1.3 'Playfair Display',serif;color:var(--ac);margin:4px 0}
+p{min-height:6.8em;margin:8px 0}
+nav{display:flex;justify-content:space-between;align-items:center}
+button{font:600 15px Poppins,sans-serif;border:0;border-radius:30px;padding:9px 22px;background:var(--ac);color:#1a0d20;cursor:pointer}
+button:focus-visible{outline:3px solid #fff}
+#back:disabled{visibility:hidden}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.full{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+[hidden]{display:none!important}
+#intro{background:radial-gradient(#fff,#ffd0dc);z-index:5;gap:30px}
+#heart{background:none;box-shadow:none;padding:0;width:96px;height:88px;animation:soft 1.2s ease-in-out infinite}
+#heart svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 14px #ff5c8a99) drop-shadow(0 0 30px #ff8fab88)}
+@keyframes soft{50%{transform:scale(1.14)}}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.bit{position:fixed;z-index:7;pointer-events:none;color:#ff6f9c;animation:fly 1.8s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+#bow{position:fixed;left:6%;bottom:6%;width:70px;height:70px;transform:rotate(-45deg)}
+#arrow{position:fixed;left:0;top:0;width:90px;height:20px}
+#light{position:fixed;right:8%;bottom:5%;width:16px;height:70px;padding:0;border-radius:4px;background:#fff;box-shadow:0 0 8px #c77}
+#light::before{content:"";position:absolute;left:7px;bottom:70px;width:2px;height:9px;background:#543}
+#light.lit::before{left:1px;bottom:74px;width:14px;height:24px;border-radius:50% 50% 45% 45%;background:#ffb43a;box-shadow:0 0 30px 14px #ffa53a99;animation:beat .9s infinite}
+#intro{overflow:hidden}
+.drop{position:absolute;top:-30px;color:#ff8fab;pointer-events:none;animation:rain linear infinite}
+@keyframes rain{to{transform:translateY(110vh) rotate(40deg)}}
+#intro{color:#4a2b4f}
+#intro button{background:none;box-shadow:none}
+#light{background:#fff!important;box-shadow:0 0 8px #c77}
+#pop{background:#fff0f5cc;z-index:6}
+#pop div{width:min(76vw,320px);background:#fff;padding:24px;border-radius:16px;box-shadow:0 10px 40px #e8336d55}
+#pop{background:radial-gradient(#ff8fabcc,#2a0d45ee)}
+#pop div{border:3px solid #ffc65c;border-radius:30px;padding:30px 24px;animation:grand .9s cubic-bezier(.2,1.5,.4,1)}
+@keyframes grand{from{opacity:0;transform:scale(.1) rotate(-200deg)}}
+#pop b{display:block;width:96px;height:88px;margin:0 auto 14px;animation:soft 1.2s ease-in-out infinite}
+#pop b svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 14px #ff5c8a99) drop-shadow(0 0 30px #ff8fab88)}
+#pop{color:#4a2b4f}
+#pop h1{color:#e8336d}
+#pop button{background:linear-gradient(90deg,#ff5c8a,#ff8fab);color:#fff}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<div id="clock" role="timer" aria-label="Time left until 2027"></div>
+<div id="card"><div id="d" aria-hidden="true"></div><div aria-live="polite"><h1 id="h"></h1><p id="t"></p></div><nav><button id="back">Back</button><span id="n"></span><button id="next">Next</button></nav></div>
+</main>
+<div id="intro" class="full"><b>Light the candle, then tap the heart, Diya.</b><button id="heart" aria-label="Shoot the heart"><svg viewBox="0 0 100 92"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d74"/><stop offset=".55" stop-color="#f8305c"/><stop offset="1" stop-color="#b81c44"/></linearGradient></defs><path fill="url(#hg)" d="M50 91C44 86 2 56 2 29C2 12 14 2 28 2C38 2 46 9 50 18C54 9 62 2 72 2C86 2 98 12 98 29C98 56 56 86 50 91Z"/></svg></button><button id="light" aria-label="Light the candle"></button>
+<svg id="bow" viewBox="0 0 70 70" fill="none" aria-hidden="true"><path d="M20 5Q75 35 20 65" stroke="#c2355f" stroke-width="6" stroke-linecap="round"/><path d="M20 5V65" stroke="#a66" stroke-width="1.5"/><path d="M8 35H62M62 35l-10-6M62 35l-10 6" stroke="#7b2d4e" stroke-width="3"/></svg></div>
+<div id="pop" class="full" hidden><div><b aria-hidden="true"><svg viewBox="0 0 100 92"><defs><linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d74"/><stop offset=".55" stop-color="#f8305c"/><stop offset="1" stop-color="#b81c44"/></linearGradient></defs><path fill="url(#hg2)" d="M50 91C44 86 2 56 2 29C2 12 14 2 28 2C38 2 46 9 50 18C54 9 62 2 72 2C86 2 98 12 98 29C98 56 56 86 50 91Z"/></svg></b><h1>Happy New Year 2027, Diya!</h1><p>Your wish is on its way to the stars. May this year bring you everything your heart is hoping for. I love you.</p><button id="close">Close</button></div></div>
+<script>
+const NAME="Diya";
+const pages=[
+["Just for you, "+NAME,"Before the new year arrives, I want to tell you a few things. Tap the sky anywhere to set off a firework."],
+["Happy New Year 2027","I saved my first wish of the year for you. May it be as beautiful as your smile."],
+["Because of you","Even ordinary days feel special to me. One little message from you is enough to brighten my mood."],
+["Your smile","However tired I am, everything feels lighter when I see you smile. This year I want to make you smile even more."],
+["Thank you","For listening to me, for staying by my side, and for accepting me just as I am."],
+["If I ever hurt you","If I have upset you without realising it, please forgive me. I will try to do better."],
+["My promise","I will share your joy on good days and hold your hand on hard ones. I will respect your dreams."],
+["Together in 2027","More trips, more stories, tea in the rain and surprise visits. All of it with you."],
+["My one wish","May you stay healthy and happy and get everything you hope for. And may I be there beside you."],
+["I love you",NAME+", Happy New Year! All the lights in my sky are for you tonight."]];
+const themes=[["#0c1533","#ffd34d","\u{1F307}"],["#241c08","#f6d77a","\u{1F37E}"],["#1f0b3d","#c79bff","\u{1F3EE}"],["#3a0a18","#ff9ab0","\u{1F381}"],["#081b36","#7fd8ff","\u{1F386}"],["#2b2106","#ffe27a","\u{1F942}"],["#2c0838","#ff6fd8","\u{1F48D}"],["#06282a","#6ff0cf","\u{1F30C}"],["#14103a","#b9c4ff","\u{1F320}"],["#3b0820","#ff8fb0","\u{1F339}"]];
+let i=0,parts=[];const $=id=>document.getElementById(id),c=$("c"),g=c.getContext("2d");
+function show(){const [bg,ac,icon]=themes[i],r=document.documentElement.style;r.setProperty("--bg",bg);r.setProperty("--ac",ac);$("d").textContent=icon;$("h").textContent=pages[i][0];$("t").textContent=pages[i][1];$("n").textContent=(i+1)+" / 10";$("back").disabled=!i;$("next").textContent=i==9?"Make a wish":"Next";const k=$("card");k.classList.remove("pop");void k.offsetWidth;k.classList.add("pop")}
+function boom(x,y){const h=Math.random()*360;for(let k=0;k<50;k++){const a=Math.random()*6.283,v=1+Math.random()*3.5;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h})}}
+const rnd=()=>boom(Math.random()*c.width,Math.random()*c.height*.45);
+let city=[];function size(){c.width=innerWidth;c.height=innerHeight;city=[];for(let x=0;x<c.width;x+=34)city.push([x,50+Math.random()*110])}
+function draw(){g.clearRect(0,0,c.width,c.height);for(const [x,h] of city){g.fillStyle="#05040c";g.fillRect(x,c.height-h,31,h);g.fillStyle="#ffd97a88";for(let y=c.height-h+10;y<c.height-8;y+=18)g.fillRect(x+7,y,4,6)}
+parts=parts.filter(p=>p.l>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.014;g.fillStyle=`hsla(${p.h},100%,70%,${p.l})`;g.fillRect(p.x,p.y,3,3)}requestAnimationFrame(draw)}
+const end=new Date(2027,0,1);let done=false;
+function tick(){const s=Math.max(0,Math.floor((end-Date.now())/1000));$("clock").textContent=s?[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":"):"Happy 2027!";if(!s&&!done){done=true;for(let k=0;k<12;k++)setTimeout(rnd,k*300)}}
+$("next").onclick=()=>{if(i<9){i++;show();rnd()}else{$("pop").hidden=false;for(let k=0;k<5;k++){setTimeout(burst,k*500);setTimeout(rnd,k*250)}}};
+$("close").onclick=()=>$("pop").hidden=true;
+$("back").onclick=()=>{i--;show()};
+c.onclick=e=>boom(e.clientX,e.clientY);
+onresize=size;size();show();draw();tick();setInterval(tick,1000);setInterval(rnd,1800);
+function burst(){for(let k=0;k<60;k++){const b=document.createElement("i");b.className="bit";b.textContent=k%2?"\u2665":"\u2740";b.style.cssText=`left:50%;top:40%;--x:${(Math.random()-.5)*90}vw;--y:${(Math.random()-.5)*90}vh`;document.body.append(b);setTimeout(()=>b.remove(),1800)}}
+$("light").onclick=()=>$("light").classList.add("lit");
+let shot=false;
+$("heart").onclick=()=>{if(shot)return;shot=true;$("light").classList.add("lit");
+const a=$("bow").getBoundingClientRect(),b=$("heart").getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2,X=b.left+b.width/2,Y=b.top+b.height/2,r=Math.atan2(Y-y,X-x);
+const s=document.createElement("div");s.innerHTML='<svg id="arrow" viewBox="0 0 90 20" stroke="#7b2d4e" stroke-width="3" fill="none"><path d="M4 10H86M86 10l-12-7M86 10l-12 7M4 10l-4-7M4 10l-4 7M14 10l-4-7M14 10l-4 7"/></svg>';$("intro").append(s);
+const at=(px,py)=>`translate(${px-45}px,${py-10}px) rotate(${r}rad)`;
+s.firstChild.animate([{transform:at(x,y)},{transform:at(X-Math.cos(r)*40,Y-Math.sin(r)*40)}],{duration:700,easing:"ease-in",fill:"forwards"});
+setTimeout(()=>{burst();$("intro").hidden=true;s.remove();show();rnd();rnd()},750)};
+for(let k=0;k<40;k++){const d=document.createElement("i");d.className="drop";d.textContent="\u2665";d.setAttribute("aria-hidden","true");d.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*10}px;opacity:${.4+Math.random()*.4};animation-duration:${4+Math.random()*4}s;animation-delay:-${Math.random()*8}s`;$("intro").append(d)}
+
+</script>
+</body>
+</html>
